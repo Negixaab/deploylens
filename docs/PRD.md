@@ -302,8 +302,8 @@ Apply the following rules:
 
 | Risk factor | Condition | Points |
 |---|---|---:|
-| Code changes | More than 50 changes | +15 |
-| Code changes | More than 100 changes | +10 additional |
+| Code changes | More than 500 changes | +15 |
+| Code changes | More than 1000 changes | +10 additional |
 | Failed tests | Each failed test | +8, maximum +32 |
 | Rollback plan | Not available | +20 |
 | Code review | Not approved | +15 |
@@ -317,9 +317,9 @@ Risk Score = minimum of 100 and total applicable risk points.
 Code-change penalties are cumulative.
 
 For example:
-- 40 changes = 0 points.
-- 70 changes = 15 points.
-- 120 changes = 25 points.
+- 400 changes = 0 points.
+- 700 changes = 15 points.
+- 1200 changes = 25 points.
 
 Failed-test penalties are capped at 32 points.
 
@@ -360,7 +360,7 @@ Classification: Critical
 
 Risk contributors:
 
-- 120 code changes: +25 points.
+- 1200 code changes: +25 points.
 - 3 failed tests: +24 points.
 - Missing rollback plan: +20 points.
 - Code review pending: +15 points.

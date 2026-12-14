@@ -1,7 +1,12 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import healthRoutes from './routes/healthRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import projectRoutes from './routes/projectRoutes.js';
+import releaseRoutes from './routes/releaseRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
 import { notFoundHandler, errorHandler } from './middleware/errorHandler.js';
 
 export function createApp() {
@@ -35,9 +40,14 @@ export function createApp() {
     })
   );
 
-  app.use(express.json({ limit: '100kb' }));
+  app.use(express.json({ limit: '200kb' }));
+  app.use(cookieParser());
 
   app.use('/api/health', healthRoutes);
+  app.use('/api/auth', authRoutes);
+  app.use('/api/projects', projectRoutes);
+  app.use('/api/releases', releaseRoutes);
+  app.use('/api/dashboard', dashboardRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
